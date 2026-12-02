@@ -52,19 +52,19 @@ export default function Footer({ bgImage = DEFAULT_BG_IMAGE }) {
               </li>
 
               <li>
-                <Link to="/vendeurinscp" className="hover:text-emerald-400 transition">
+                <Link to="/vendeur-inscription" className="hover:text-emerald-400 transition">
                   Devenir vendeur
                 </Link>
               </li>
 
               <li>
-                <Link to="/connexion" className="hover:text-emerald-400 transition">
+                <Link to="/login" className="hover:text-emerald-400 transition">
                   Connexion
                 </Link>
               </li>
 
               <li>
-                <Link to="/inscription" className="hover:text-emerald-400 transition">
+                <Link to="/register" className="hover:text-emerald-400 transition">
                   Créer un compte
                 </Link>
               </li>
