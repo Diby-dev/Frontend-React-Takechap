@@ -15,6 +15,14 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    const handleUnauthorized = () => {
+      logoutLocal();
+    };
+    window.addEventListener('auth:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized);
+  }, [logoutLocal]);
+
+  useEffect(() => {
     const token = localStorage.getItem('takechap_token');
     if (!token) return;
 

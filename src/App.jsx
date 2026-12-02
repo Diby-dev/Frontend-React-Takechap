@@ -1,5 +1,6 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import Register from './pages/Register';
 import ClientDashboard from './pages/ClientDashboard';
@@ -17,15 +18,52 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/client" element={<ClientDashboard />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/super-admin" element={<AdminDashboard />} />
           <Route path="/VendeurInscrip" element={<VendeurInscrip />} />
           <Route path="/vendeur-inscription" element={<VendeurInscrip />} />
-          <Route path="/vendeur" element={<VendeurDashboard />} />
           <Route path="/produit/:id" element={<ProduitDetail />} />
+
+          <Route
+            path="/client"
+            element={
+              <ProtectedRoute allowedRoles={['client']} redirectTo="/login">
+                <ClientDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/vendeur"
+            element={
+              <ProtectedRoute allowedRoles={['vendeur']} redirectTo="/login">
+                <VendeurDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute
+                allowedRoles={['admin', 'super_admin']}
+                redirectTo="/login"
+              >
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/super-admin"
+            element={
+              <ProtectedRoute
+                allowedRoles={['super_admin']}
+                redirectTo="/login"
+              >
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

@@ -44,7 +44,7 @@ export default function AdminLogin() {
         return;
       }
 
-      navigate('/admin');
+      navigate(resolvedRole === 'super_admin' ? '/super-admin' : '/admin');
     } catch (err) {
       const validationErrors = err.response?.data?.errors;
       const firstFieldError = validationErrors
