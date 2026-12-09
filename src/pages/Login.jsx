@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft, LogIn } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import Seo from '../components/Seo';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -66,6 +67,12 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <Seo
+        title="Se connecter"
+        description="Connectez-vous à votre espace Takechap pour gérer vos favoris, achats ou votre boutique."
+        path="/login"
+        robots="noindex, follow"
+      />
       {/* Retour à l'accueil */}
       <div className="max-w-md w-full mx-auto mb-6">
         <Link

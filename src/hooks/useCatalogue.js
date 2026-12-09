@@ -16,16 +16,27 @@ export function useCatalogue() {
 
   const [produits, setProduits] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('search') || '';
+  });
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('categorie') || '';
+  });
   const [favorisIds, setFavorisIds] = useState([]);
   const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
     let cancelled = false;
+    const params = new URLSearchParams(window.location.search);
+    const initialSearch = (params.get('search') || '').trim();
+    const endpoint = initialSearch
+      ? `/produits?search=${encodeURIComponent(initialSearch)}`
+      : '/produits';
 
     api
-      .get('/produits')
+      .get(endpoint)
       .then((res) => {
         if (cancelled) return;
         setProduits(extractList(res.data));

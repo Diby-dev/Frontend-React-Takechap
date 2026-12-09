@@ -1,7 +1,27 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Store, MessageCircle, Phone } from 'lucide-react';
+import Seo from '../components/Seo';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+
+const VENDEUR_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Accueil',
+      item: 'https://takechaptest1.vercel.app/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Devenir vendeur',
+      item: 'https://takechaptest1.vercel.app/vendeur-inscription',
+    },
+  ],
+};
 
 // Remplace par ton numéro au format international sans "+" ni espaces (ex: 2250700000000)
 const WHATSAPP_NUMBER = '2250575074820';
@@ -21,6 +41,13 @@ export default function VendeurInscrip() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
+      <Seo
+        title="Devenir vendeur — Ouvrez votre boutique"
+        description="Rejoignez Takechap et vendez vos produits en Côte d'Ivoire. Contactez notre équipe par WhatsApp ou par téléphone pour ouvrir votre boutique en ligne."
+        path="/vendeur-inscription"
+        image="/vendeur-banner.jpg"
+        jsonLd={VENDEUR_JSON_LD}
+      />
       <div>
         <Navbar />
 

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Heart, BadgeCheck, Circle, RotateCcw } from 'lucide-react';
 
 const CATEGORIES = [
@@ -39,8 +39,6 @@ export default function AllProduit({
   onSelectProduit = () => {},
   onResetFiltres = () => {},
 }) {
-  const navigate = useNavigate();
-
   const trimmedSearch = searchQuery.trim();
   const normSearch = normalizeText(trimmedSearch);
   const normSelectedCat = normalizeText(selectedCategory);
@@ -58,11 +56,6 @@ export default function AllProduit({
     return 'Tous les produits';
   })();
 
-  const handleOpenProduit = (produit) => {
-    onSelectProduit(produit);
-    navigate(`/produit/${produit.id}`);
-  };
-
   if (loading) {
     return (
       <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8">
@@ -70,6 +63,8 @@ export default function AllProduit({
           <h2 className="inline-flex items-center gap-2.5 text-2xl sm:text-4xl font-extrabold text-slate-900 text-right">
             <Link
               to="/admin/login"
+              rel="nofollow"
+              aria-label="Accès administration"
               className="text-slate-600 hover:text-emerald-600 transition-colors duration-200"
             >
               <Circle className="w-5 h-5" />
@@ -133,6 +128,8 @@ export default function AllProduit({
         <h2 className="inline-flex items-center gap-2.5 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight text-right ml-auto">
           <Link
             to="/admin/login"
+            rel="nofollow"
+            aria-label="Accès administration"
             className="text-slate-600 transition-colors duration-200"
           >
             <Circle className="w-5 h-5" />
@@ -172,20 +169,25 @@ export default function AllProduit({
                       className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between"
                     >
                       <div>
-                        <div
-                          onClick={() => handleOpenProduit(produit)}
-                          className="h-32 sm:h-44 bg-slate-100 flex items-center justify-center overflow-hidden cursor-pointer"
+                        <Link
+                          to={`/produit/${produit.id}`}
+                          onClick={() => onSelectProduit(produit)}
+                          className="h-32 sm:h-44 bg-slate-100 flex items-center justify-center overflow-hidden"
                         >
                           {produit.image_url ? (
                             <img
                               src={produit.image_url}
-                              alt={produit.nom}
+                              alt={`${produit.nom}${produit.vendeur?.nom_boutique ? ` - ${produit.vendeur.nom_boutique}` : ''}`}
+                              loading="lazy"
+                              decoding="async"
+                              width="400"
+                              height="300"
                               className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                             />
                           ) : (
                             <span className="text-xs text-slate-400">Aucune image</span>
                           )}
-                        </div>
+                        </Link>
 
                         <div className="p-2.5 sm:p-4 space-y-1 sm:space-y-1.5">
                           <div className="flex items-center gap-1 text-[11px] sm:text-xs font-medium text-emerald-700">
@@ -197,11 +199,14 @@ export default function AllProduit({
                             )}
                           </div>
 
-                          <h4
-                            onClick={() => handleOpenProduit(produit)}
-                            className="text-xs sm:text-base font-bold text-slate-900 line-clamp-1 cursor-pointer hover:text-emerald-700 transition"
-                          >
-                            {produit.nom}
+                          <h4 className="text-xs sm:text-base font-bold text-slate-900 line-clamp-1">
+                            <Link
+                              to={`/produit/${produit.id}`}
+                              onClick={() => onSelectProduit(produit)}
+                              className="hover:text-emerald-700 transition"
+                            >
+                              {produit.nom}
+                            </Link>
                           </h4>
 
                           {produit.description && (

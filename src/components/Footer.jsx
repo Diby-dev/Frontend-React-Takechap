@@ -15,6 +15,8 @@ export default function Footer({ bgImage = DEFAULT_BG_IMAGE }) {
           src={bgImage}
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
       )}

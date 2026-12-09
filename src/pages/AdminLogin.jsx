@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import Seo from '../components/Seo';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -63,6 +64,12 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 text-white">
+      <Seo
+        title="Connexion Administration"
+        description="Espace d'administration Takechap réservé au personnel autorisé."
+        path="/admin/login"
+        robots="noindex, nofollow"
+      />
       <div className="max-w-md w-full mx-auto mb-6">
         <Link
           to="/"
