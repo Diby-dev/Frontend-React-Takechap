@@ -1,0 +1,22 @@
+{
+  "name": "Takechap Marketplace",
+  "short_name": "Takechap",
+  "description": "Marketplace en Côte d'Ivoire pour acheter et vendre vêtements, appareils, aliments, meubles, services, maisons et transport.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}

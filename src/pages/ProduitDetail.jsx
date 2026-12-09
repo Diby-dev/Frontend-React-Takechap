@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -12,8 +12,11 @@ import {
 } from 'lucide-react';
 import api from '../api/axios';
 import { useAuth } from '../context/useAuth';
+import Seo from '../components/Seo';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+
+const SITE_URL = 'https://takechaptest1.vercel.app';
 
 function WhatsAppIcon({ className = 'w-4 h-4' }) {
   return (
@@ -173,8 +176,89 @@ export default function ProduitDetail() {
   const boutique = produit?.vendeur || {};
   const qteCourante = Math.max(1, Number(quantite) || 1);
 
+  const seoTitle = produit?.nom
+    ? `${produit.nom}${boutique.nom_boutique ? ` — ${boutique.nom_boutique}` : ''}`
+    : error
+      ? 'Produit introuvable'
+      : 'Détail du produit';
+
+  const seoDescription = produit?.nom
+    ? (produit.description || '').trim().slice(0, 155) ||
+      `${produit.nom} disponible sur Takechap à ${prix.toLocaleString()} FCFA (${produit.type || 'Produit'}). Commandez directement auprès de ${boutique.nom_boutique || 'notre vendeur'}.`
+    : 'Consultez les détails et commandez directement votre produit sur la marketplace Takechap.';
+
+  const productJsonLd = useMemo(() => {
+    if (!produit?.id) return null;
+    const productUrl = `${SITE_URL}/produit/${produit.id}`;
+    const sellerName = boutique.nom_boutique || 'Takechap';
+
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Product',
+          name: produit.nom,
+          description: seoDescription,
+          category: produit.type || 'Autres',
+          image: produit.image_url ? [produit.image_url] : [`${SITE_URL}/slide1.jpg`],
+          brand: {
+            '@type': 'Brand',
+            name: sellerName,
+          },
+          offers: {
+            '@type': 'Offer',
+            url: productUrl,
+            priceCurrency: 'XOF',
+            price: Number(prix).toFixed(2),
+            availability:
+              stock > 0
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            seller: {
+              '@type': 'Organization',
+              name: sellerName,
+            },
+          },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Accueil',
+              item: `${SITE_URL}/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: produit.type || 'Catalogue',
+              item: `${SITE_URL}/?categorie=${encodeURIComponent(produit.type || 'Autres')}`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: produit.nom,
+              item: productUrl,
+            },
+          ],
+        },
+      ],
+    };
+  }, [produit, boutique.nom_boutique, prix, stock, seoDescription]);
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
+      <Seo
+        title={seoTitle}
+        description={seoDescription}
+        path={`/produit/${id}`}
+        image={produit?.image_url || undefined}
+        type={produit ? 'product' : 'website'}
+        robots={error || (!loading && !produit) ? 'noindex, follow' : 'index, follow'}
+        jsonLd={productJsonLd}
+      />
       <div>
         <Navbar />
 
@@ -221,7 +305,9 @@ export default function ProduitDetail() {
                 {produit.image_url && !imgError ? (
                   <img
                     src={produit.image_url}
-                    alt={produit.nom}
+                    alt={`${produit.nom}${boutique.nom_boutique ? ` - ${boutique.nom_boutique}` : ''}`}
+                    fetchPriority="high"
+                    decoding="async"
                     onError={() => setImgError(true)}
                     className="w-full h-full max-h-[440px] object-cover rounded-2xl"
                   />

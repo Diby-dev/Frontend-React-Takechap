@@ -11,6 +11,7 @@ import api from '../api/axios';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useAuth } from '../context/useAuth';
+import Seo from '../components/Seo';
 
 export default function ClientDashboard() {
   const { user } = useAuth();
@@ -57,6 +58,12 @@ export default function ClientDashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
+      <Seo
+        title="Espace Client"
+        description="Gérez vos favoris et commandes sur Takechap."
+        path="/client"
+        robots="noindex, nofollow"
+      />
       <div>
         <Navbar />
 

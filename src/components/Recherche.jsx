@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { Search, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 const SLIDES = [
-  { url: '/slide1.jpg', alt: 'Slide 1' },
-  { url: '/slide2.jpg', alt: 'Slide 2' },
-  { url: '/slide3.jpg', alt: 'Slide 3' },
-  { url: '/slide4.jpg', alt: 'Slide 4' },
+  { url: '/slide1.jpg', alt: 'Produits électroniques et high-tech sur Takechap' },
+  { url: '/slide2.jpg', alt: 'Mode et vêtements disponibles sur la marketplace Takechap' },
+  { url: '/slide3.jpg', alt: 'Articles de maison et meubles en ligne sur Takechap' },
+  { url: '/slide4.jpg', alt: 'Boutiques vérifiées et bonnes affaires sur Takechap' },
 ];
 
 const CATEGORIES = [
@@ -61,6 +61,11 @@ export default function Recherche({
             key={slide.url}
             src={slide.url}
             alt={slide.alt}
+            fetchPriority={index === 0 ? 'high' : 'low'}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            width="1280"
+            height="430"
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
               index === activeIndex
                 ? 'opacity-100 scale-100'
@@ -94,37 +99,40 @@ export default function Recherche({
             Tous ce dont vous avez besoins en un seul endroit
           </h1>
 
-          <form onSubmit={handleFormSubmit} className="w-full max-w-3xl">
-            <div className="flex items-center bg-white/95 backdrop-blur-sm rounded-full shadow-lg px-4 py-2 sm:py-2.5 border border-white/40 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500 transition">
-              <Search className="w-5 h-5 text-slate-500 shrink-0 mr-3" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Recherche"
-                className="w-full bg-transparent text-slate-800 placeholder-slate-500 text-sm sm:text-base focus:outline-none"
-              />
-              {searchQuery && (
+          <search className="w-full max-w-3xl">
+            <form onSubmit={handleFormSubmit}>
+              <div className="flex items-center bg-white/95 backdrop-blur-sm rounded-full shadow-lg px-4 py-2 sm:py-2.5 border border-white/40 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500 transition">
+                <Search className="w-5 h-5 text-slate-500 shrink-0 mr-3" />
+                <input
+                  type="text"
+                  aria-label="Rechercher un produit sur Takechap"
+                  value={searchQuery}
+                  onChange={(e) => onSearchChange(e.target.value)}
+                  placeholder="Recherche"
+                  className="w-full bg-transparent text-slate-800 placeholder-slate-500 text-sm sm:text-base focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSearchChange('');
+                      onSearchSubmit('');
+                    }}
+                    aria-label="Effacer la recherche"
+                    className="text-slate-400 hover:text-slate-700 mr-2 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
                 <button
-                  type="button"
-                  onClick={() => {
-                    onSearchChange('');
-                    onSearchSubmit('');
-                  }}
-                  aria-label="Effacer la recherche"
-                  className="text-slate-400 hover:text-slate-700 mr-2 cursor-pointer"
+                  type="submit"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full transition cursor-pointer shrink-0"
                 >
-                  <X className="w-4 h-4" />
+                  Rechercher
                 </button>
-              )}
-              <button
-                type="submit"
-                className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full transition cursor-pointer shrink-0"
-              >
-                Rechercher
-              </button>
-            </div>
-          </form>
+              </div>
+            </form>
+          </search>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 max-w-3xl">
             {CATEGORIES.map((category) => {

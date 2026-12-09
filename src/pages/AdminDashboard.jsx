@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import api from '../api/axios';
 import { useAuth } from '../context/useAuth';
+import Seo from '../components/Seo';
 
 export default function AdminDashboard() {
   const { user, role, logout } = useAuth();
@@ -375,6 +376,12 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-14">
+      <Seo
+        title="Administration"
+        description="Supervision de la plateforme Takechap."
+        path={role === 'super_admin' ? '/super-admin' : '/admin'}
+        robots="noindex, nofollow"
+      />
       {/* Barre supérieure Admin */}
       <header className="bg-slate-950 text-white border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">

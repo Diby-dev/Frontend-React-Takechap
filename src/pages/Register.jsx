@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, ArrowLeft, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import Seo from '../components/Seo';
 
 export default function Register() {
   const navigate = useNavigate();
@@ -73,6 +74,12 @@ export default function Register() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <Seo
+        title="Créer un compte"
+        description="Créez votre compte client Takechap pour enregistrer vos produits favoris et commander facilement."
+        path="/register"
+        robots="noindex, follow"
+      />
       {/* Retour à l'accueil */}
       <div className="max-w-md w-full mx-auto mb-6">
         <Link

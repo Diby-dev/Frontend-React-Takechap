@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import api from '../api/axios';
 import { useAuth } from '../context/useAuth';
+import Seo from '../components/Seo';
 
 const CATEGORIES = [
   'Vêtements',
@@ -236,6 +237,12 @@ export default function VendeurDashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-12">
+      <Seo
+        title="Espace Vendeur"
+        description="Gérez vos produits et votre boutique sur Takechap."
+        path="/vendeur"
+        robots="noindex, nofollow"
+      />
       {/* Barre supérieure Espace Vendeur */}
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
